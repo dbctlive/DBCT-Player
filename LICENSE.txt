@@ -1,0 +1,50 @@
+===============================================================================
+DBCT PLAYER v4.0 (PRO GAMING & AI UPSCALING EDITION)
+END-USER LICENSE AGREEMENT (EULA)
+Copyright (c) 2026 DBCT Official (DBCT Tahir). All Rights Reserved.
+===============================================================================
+
+IMPORTANT — PLEASE READ THIS LICENSE AGREEMENT CAREFULLY BEFORE INSTALLING OR
+USING DBCT PLAYER ("THE SOFTWARE"). BY CLICKING "I ACCEPT THE AGREEMENT" OR
+INSTALLING THE SOFTWARE, YOU AGREE TO BE BOUND BY THE TERMS BELOW.
+
+1. GRANT OF LICENSE
+   DBCT Official (DBCT Tahir) grants you a free, non-exclusive, revocable,
+   non-transferable personal license to install and use DBCT Player on Windows
+   desktop and laptop computers for personal media playback and streaming.
+
+2. RESTRICTIONS
+   - You may share the official unmodified installer or portable release.
+   - You may NOT rebrand, sell, redistribute modified commercial versions under
+     the DBCT name/logo without written permission from DBCT Official.
+   - You are solely responsible for complying with copyright laws and platform
+     terms of service when downloading or playing media files.
+
+3. HARDWARE & AI UPSCALING NOTICE
+   DBCT Player automatically scans local GPU, RAM, and CPU capabilities to
+   select a safe playback tier (ULTRA-AI, FAST-AI, or ECO-HW). Real-time GPU
+   AI shaders may increase GPU utilization while enabled and can be turned OFF
+   at any time using the "AI: ON/OFF" button or shortcut (A).
+
+4. DISCLAIMER OF WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED. IN NO EVENT SHALL DBCT OFFICIAL (DBCT TAHIR) BE LIABLE FOR ANY
+   DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES ARISING FROM USE OF
+   THE SOFTWARE.
+
+5. THIRD-PARTY & OPEN-SOURCE COMPONENTS
+   This distribution bundles third-party components under their respective
+   licenses:
+   - libmpv (LGPL v2.1+ / GPL) — https://mpv.io/
+   - FFmpeg (LGPL / GPL) — https://ffmpeg.org/
+   - Anime4K GLSL Shaders (MIT License) — bloc97
+   - FSRCNNX GLSL Shaders (GPL v3) — igv
+   - PyQt6 / Qt WebEngine, OpenCV, yt-dlp
+
+6. UNINSTALLATION
+   You may completely remove DBCT Player at any time via Windows Settings ->
+   Apps -> Installed Apps -> DBCT Player -> Uninstall, or by running the
+   built-in uninstaller in the installation directory.
+
+Creator / Brand: DBCT Official (DBCT Tahir)
+===============================================================================
