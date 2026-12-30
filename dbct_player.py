@@ -1229,7 +1229,7 @@ class HelpCenterDialog(QDialog):
     """Dark-neon interactive Help Center listing all commands, shortcuts, AI & PiP guides."""
     def __init__(self, accent: str, sec: str, gpu_name: str, ram_gb: int, hw_tier: str, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("DBCT PLAYER v4.0 — Help & Command Center")
+        self.setWindowTitle("DBCT PLAYER v4.1 — Help & Command Center")
         self.resize(740, 580)
         self.setStyleSheet(f"""
             QDialog {{ background-color: #060911; color: #e2e8f0; border: 1px solid {accent}; }}
@@ -1295,15 +1295,83 @@ class HelpCenterDialog(QDialog):
           <li><b>YouTube + DL:</b> Ad-Shield built-in hai + <b>4K / 1080p / 720p / MP3</b> download <code>Downloads/</code> folder mein save hota hai.</li>
           <li><b>No External VLC Needed:</b> Bundled <code>libmpv-2.dll</code> + GLSL shader pack ke saath har Windows PC par chalta hai.</li>
         </ul>
+
+        <h3 style="color:{accent};">Official DBCT Live</h3>
+        <p style="color:#94a3b8;"><b>Thank you for download! Thank you for support!</b><br>
+        YouTube: https://www.youtube.com/@dbctlive &nbsp;•&nbsp;
+        Instagram: https://www.instagram.com/dbctlive/ &nbsp;•&nbsp;
+        Discord: https://discord.gg/cAP2JqGvm3 &nbsp;•&nbsp;
+        GitHub: https://github.com/dbctlive</p>
         """)
         lay.addWidget(browser, stretch=1)
 
         btn_row = QHBoxLayout()
+        about_b = QPushButton("ℹ About DBCT Live")
+        about_b.clicked.connect(lambda: AboutDbctDialog(accent, sec, self).exec())
+        btn_row.addWidget(about_b)
         btn_row.addStretch()
         close_b = QPushButton("Close (Esc)")
         close_b.clicked.connect(self.accept)
         btn_row.addWidget(close_b)
         lay.addLayout(btn_row)
+
+
+class AboutDbctDialog(QDialog):
+    """Official DBCT Live About & Community Links dialog."""
+    def __init__(self, accent: str, sec: str, parent=None):
+        super().__init__(parent)
+        import webbrowser
+        self.setWindowTitle("About & Support — DBCT Live")
+        self.setMinimumWidth(460)
+        self.setStyleSheet(f"""
+            QDialog {{ background-color: #060911; color: #e2e8f0; border: 1px solid {accent}; }}
+            QLabel {{ background: transparent; border: none; }}
+            QPushButton {{
+                background-color: #111827; color: #f1f5f9; border: 1px solid #334155;
+                border-radius: 9px; padding: 9px 14px; font-weight: 700; font-size: 12px;
+            }}
+            QPushButton:hover {{ border-color: {accent}; color: #ffffff; }}
+        """)
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(24, 22, 24, 20)
+        lay.setSpacing(10)
+
+        h = QLabel("⚡ DBCT LIVE")
+        h.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        h.setStyleSheet(f"color: {accent}; font-size: 28px; font-weight: 900; letter-spacing: 2px;")
+        lay.addWidget(h)
+
+        sub = QLabel("DBCT PLAYER v4.1 AI • OFFICIAL APP BY DBCT LIVE")
+        sub.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        sub.setStyleSheet(f"color: {sec}; font-size: 10px; font-weight: 800; letter-spacing: 1px;")
+        lay.addWidget(sub)
+
+        msg = QLabel(
+            "Thank you for download! Thank you for support!\n\n"
+            "Ye player 100% free, zero-watermark aur lightweight banaya gaya hai "
+            "DBCT Live community ke liye. Support ke liye channel subscribe karein "
+            "aur Discord join karein!"
+        )
+        msg.setWordWrap(True)
+        msg.setMinimumHeight(96)
+        msg.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        msg.setStyleSheet("background: #0b101b; border: 1px solid #1e293b; border-radius: 12px; padding: 14px; font-size: 12.5px;")
+        lay.addWidget(msg)
+
+        for lbl, url, col in (
+            ("▶  YouTube — @dbctlive", "https://www.youtube.com/@dbctlive", "#EF4444"),
+            ("◎  Instagram — @dbctlive", "https://www.instagram.com/dbctlive/", "#EC4899"),
+            ("✦  Discord Community", "https://discord.gg/cAP2JqGvm3", "#6366F1"),
+            ("◈  GitHub — dbctlive", "https://github.com/dbctlive", "#10B981"),
+        ):
+            b = QPushButton(lbl)
+            b.setStyleSheet(f"background: #0f172a; border: 1px solid {col}; border-radius: 9px; padding: 9px; font-weight: 700; color: #f8fafc;")
+            b.clicked.connect(lambda _, u=url: webbrowser.open(u))
+            lay.addWidget(b)
+
+        close_b = QPushButton("Close")
+        close_b.clicked.connect(self.accept)
+        lay.addWidget(close_b, alignment=Qt.AlignmentFlag.AlignRight)
 
 
 # ==============================================================================
@@ -1312,7 +1380,7 @@ class HelpCenterDialog(QDialog):
 class DBCTPlayerWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("DBCT PLAYER v4.0 - Pro Gaming & AI Edition")
+        self.setWindowTitle("DBCT PLAYER v4.1 - Pro Gaming & AI Edition")
         self.resize(1320, 790)
         self.setMinimumSize(980, 640)
 
@@ -1604,7 +1672,7 @@ class DBCTPlayerWindow(QMainWindow):
         tb.setSpacing(6)
 
         self.brand_lbl = QLabel("▶ DBCT PLAYER")
-        self.ver_pill = QLabel("v4.0 AI")
+        self.ver_pill = QLabel("v4.1 AI")
         sub_lbl = QLabel("// PRO GAMING EDITION")
         sub_lbl.setStyleSheet("color: #64748b; font-size: 10px; font-weight: 700;")
         tb.addWidget(self.brand_lbl)
@@ -1636,7 +1704,11 @@ class DBCTPlayerWindow(QMainWindow):
         self.btn_help.setToolTip("Help & Command Center (F1)")
         self.btn_help.clicked.connect(self.open_help_center)
 
-        for b in (self.btn_file, self.btn_queue, self.btn_video_fx, self.btn_yt, self.btn_ai, self.btn_skin, self.btn_help):
+        self.btn_about = QPushButton("ℹ ABOUT")
+        self.btn_about.setToolTip("About & Support DBCT Live")
+        self.btn_about.clicked.connect(self.open_about_dialog)
+
+        for b in (self.btn_file, self.btn_queue, self.btn_video_fx, self.btn_yt, self.btn_ai, self.btn_skin, self.btn_help, self.btn_about):
             tb.addWidget(b)
 
         tb.addStretch()
@@ -2278,6 +2350,7 @@ class DBCTPlayerWindow(QMainWindow):
         menu.addSeparator()
         menu.addAction("ℹ Media Information (Ctrl+I)", self.show_media_info)
         menu.addAction("❓ Help & Commands (F1)", self.open_help_center)
+        menu.addAction("⚡ About DBCT Live", self.open_about_dialog)
         menu.addAction("🔊 Switch Audio Track", self.cycle_audio_track)
         menu.addAction("💬 Load Subtitle...", self.load_subtitle_dialog)
         menu.addAction("📷 Take Snapshot", self.take_snapshot)
@@ -2293,6 +2366,9 @@ class DBCTPlayerWindow(QMainWindow):
             self.gpu_name, self.ram_gb, self.hw_tier, self
         )
         dlg.exec()
+
+    def open_about_dialog(self):
+        AboutDbctDialog(self.accent_color, self.sec_color, self).exec()
 
     def set_viz_mode(self, mode: str):
         self.viz_mode = mode

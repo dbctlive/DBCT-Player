@@ -2,15 +2,20 @@
 cd /d "%~dp0"
 set PY=C:\Users\djbho\AppData\Local\Programs\Python\Python312\python.exe
 set FFMPEG_OPT=
-if exist "D:\stream video clipper\ffmpeg.exe" set FFMPEG_OPT=--add-binary "D:\stream video clipper\ffmpeg.exe;."
+if exist "D:\stream video clipper\ffmpeg.exe" (
+  set FFMPEG_OPT=--add-binary "D:\stream video clipper\ffmpeg.exe;."
+) else if exist "D:\DBCT_Edits\tools\bin\ffmpeg.exe" (
+  set FFMPEG_OPT=--add-binary "D:\DBCT_Edits\tools\bin\ffmpeg.exe;."
+)
 
-"%PY%" -m PyInstaller --noconfirm --windowed --onedir ^
+"%PY%" -m PyInstaller --noconfirm --clean --windowed --onedir ^
   --name "DBCT_Player" ^
   --icon "dbct_player.ico" ^
   --add-binary "lib\libmpv-2.dll;lib" ^
   --add-data "shaders;shaders" ^
   --add-data "dbct_player.ico;." ^
   %FFMPEG_OPT% ^
+  --hidden-import dbct_splash ^
   --hidden-import mpv ^
   --hidden-import cv2 ^
   --hidden-import yt_dlp ^
@@ -32,11 +37,10 @@ if exist "D:\stream video clipper\ffmpeg.exe" set FFMPEG_OPT=--add-binary "D:\st
   dbct_player.py
 
 echo.
-echo Portable EXE ready: D:\DBCT_Player\dist\DBCT_Player\DBCT_Player.exe
+echo Portable EXE ready: %~dp0dist\DBCT_Player\DBCT_Player.exe
 set ISCC=C:\Users\djbho\AppData\Local\Programs\Inno Setup 6\ISCC.exe
 if exist "%ISCC%" (
   echo Building Windows Setup Installer...
-  "%ISCC%" "D:\DBCT_Player\DBCT_Player_Setup.iss"
-  echo Installer ready: D:\DBCT_Player\dist\DBCT_Player_Setup_v4.0.exe
+  "%ISCC%" "%~dp0DBCT_Player_Setup.iss"
+  echo Installer ready: %~dp0dist\DBCT_Player_Setup_v4.1.exe
 )
-pause

@@ -4,8 +4,8 @@
 ; ==============================================================================
 
 #define MyAppName "DBCT Player"
-#define MyAppVersion "4.0"
-#define MyAppPublisher "DBCT Official (DBCT Tahir)"
+#define MyAppVersion "4.1"
+#define MyAppPublisher "DBCT Live (DBCT Tahir)"
 #define MyAppExeName "DBCT_Player.exe"
 
 [Setup]
@@ -19,10 +19,10 @@ DefaultGroupName={#MyAppName}
 DisableDirPage=no
 DisableProgramGroupPage=no
 AllowNoIcons=yes
-LicenseFile=D:\DBCT_Player\LICENSE.txt
-OutputDir=D:\DBCT_Player\dist
-OutputBaseFilename=DBCT_Player_Setup_v4.0
-SetupIconFile=D:\DBCT_Player\dbct_player.ico
+LicenseFile=D:\MyNewApp\DBCT_Player\LICENSE.txt
+OutputDir=D:\MyNewApp\DBCT_Player\dist
+OutputBaseFilename=DBCT_Player_Setup_v4.1
+SetupIconFile=D:\MyNewApp\DBCT_Player\dbct_player.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 UninstallDisplayName={#MyAppName} v{#MyAppVersion}
 Compression=lzma2/fast
@@ -40,8 +40,8 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-Source: "D:\DBCT_Player\dist\DBCT_Player\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "D:\DBCT_Player\LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "D:\MyNewApp\DBCT_Player\dist\DBCT_Player\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "D:\MyNewApp\DBCT_Player\LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\_internal\dbct_player.ico"
