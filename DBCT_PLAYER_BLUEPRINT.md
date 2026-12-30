@@ -49,10 +49,11 @@
 - `D:\DBCT_Player\DBCT Player.lnk` — Custom-icon Windows launcher shortcut
 - `D:\DBCT_Player\dbct_player.py` — Main PyQt6 Pro Gaming & AI HUD application (`v4.0 AI`)
 - `D:\DBCT_Player\build_exe.bat` — One-click PyInstaller + Inno Setup build script
+- `D:\DBCT_Player\DBCT_Player.spec` — PyInstaller build spec (excludes unused ML packages)
 - `D:\DBCT_Player\LICENSE.txt` — DBCT Official (DBCT Tahir) End-User License Agreement + Third-Party Notices
+- `D:\DBCT_Player\README.md` & `D:\DBCT_Player\.gitignore` — GitHub documentation and ignore rules
 - `D:\DBCT_Player\DBCT_Player_Setup.iss` — Inno Setup 6 installer/uninstaller configuration
 - `D:\DBCT_Player\dist\DBCT_Player_Setup_v4.0.exe` — Official Windows Setup Installer (`305.5 MB`, License + Folder Picker + Clean Uninstaller)
-- `D:\DBCT_Player\dist\DBCT_Player\DBCT_Player.exe` — Portable standalone Windows `.exe` bundle (`libmpv-2.dll`, 9 GLSL AI shaders, `dbct_player.ico`, `ffmpeg.exe`)
 - `D:\DBCT_Player\requirements.txt` — Portable Python dependencies (no VLC required)
 - `D:\DBCT_Player\lib\libmpv-2.dll` — Bundled universal x86_64 `libmpv` video engine
 - `D:\DBCT_Player\shaders\` — Real-time AI GLSL shaders (`FSRCNNX_x2_8-0-4-1.glsl`, `FSRCNNX_x2_16-0-4-1.glsl`, `Anime4K_*.glsl`, `DBCT_AI_Enhance.glsl`, `DBCT_AI_Enhance_Ultra.glsl`, `DBCT_AI_Enhance_Split.glsl`)
@@ -60,3 +61,81 @@
 - `D:\DBCT_Player\dbct_player.ico` — Custom matte black dark-neon icon
 - `D:\DBCT_Player\theme.json` — Saved skin colors, visualizer mode & AI upscaling state
 - `D:\DBCT_Player\Downloads\` & `D:\DBCT_Player\Snapshots\`
+
+---
+
+## 4. Android Edition (`D:\MyNewApp\DBCT_Player\android\`) — `v3.5 PRO (1–2 Day Live Trial → Then GitHub Public Release)`
+- **APK:** `D:\MyNewApp\DBCT_Player\DBCT-Player-v3.5.apk` (`minSdk 26` / `targetSdk 34`, `versionCode = 16`, `versionName = "3.5"`, universal ABIs: `arm64-v8a` + `armeabi-v7a`; older `v3.4` APK deleted per Keep Only Latest APK rule)
+- **MX-Style Resume / Start Over Prompt (`v3.5 PRO`):** Reopening any video with a saved timestamp (`>3s` and not near end) now asks cleanly **`Resume (MM:SS)`** vs **`Start Over`** (clears saved slot on Start Over; `Continue Watching` card still resumes directly in 1 tap).
+- **1–2 Day Live Trial Checklist (Before GitHub Publish):**
+  - [ ] Test **MX Folder Cards** + theme color + `Folders / All` toggle.
+  - [ ] Test **Studio Vector UI** (`‹` Back, Play/Pause, Lock, Rotate, PiP, Audio, CC, More).
+  - [ ] Test **2-Finger Pinch-to-Zoom (`1–4×`) + Pan** + **live Slide Seek**.
+  - [ ] Test **Resume vs Start Over prompt** on reopened videos.
+  - [ ] Test **YouTube Ad-Shield (zero freeze)** + **smart auto-codec `yt-dlp` download**.
+  - [ ] Test **`❓ Help Guide`** + **`⚙ Settings`** (`Sleep Timer`, `A–B Loop`, `EQ`, `Sub Size/Color`, `LAN Stream`).
+  - [ ] Final **GitHub Publish** (clean `README`, APK release tag, **CodeRabbit review**).
+- **MX Player-Style Folder Browser (`v3.4 PRO`):**
+  - Default Lobby view shows clean themed **Folder Cards** (`FolderIconView` custom vector icon + folder name + video count + total size).
+  - Tap any folder → opens videos inside with **`‹  <Folder Name>  (N videos)`** back bar (hardware/gesture Back returns cleanly to Folder List!).
+  - Toggle chips **`Folders`** ↔ **`All (N)`** right at top; Search automatically searches across all videos.
+- **Universal Device Adaptive Engine (`DeviceProfile` + `detectDeviceProfile()`):**
+  - Automatically adapts for **ANY Android phone or tablet** (budget 3 GB phone → flagship 12 GB tablet)!
+  - Detects form factor (`PHONE` / `TABLET` `sw600dp`), RAM tier (auto-tunes `libVLC` `file-caching` `900/1300/1800 ms` & `network-caching` `1200/1600/2200 ms`), and real hardware video codecs (`AV1`, `VP9`, `HEVC`, `H.264` via `MediaCodecList`).
+  - Auto-selects optimal YouTube download codec & max resolution (`AV1` only if real HW AV1 exists, else `VP9`, else `H.264`).
+- **Studio Vector Player UI (`PlayerIconView` — Zero Emojis inside Player HUD!):**
+  - Custom anti-aliased `Canvas` vector icons (`BACK` clean borderless chevron, `PLAY/PAUSE`, `PREV/NEXT`, `REW10/FWD10`, `LOCK/UNLOCK`, `ROTATE`, `PIP`, `AUDIO`, `SUBTITLE`, `MORE`, `INFO`, `ENHANCE`) scaled dynamically by phone/tablet form factor!
+- **Pinch-to-Zoom, Pan & Butter-Smooth Slide Seek:**
+  - True 2-finger `ScaleGestureDetector` **`1.0×` → `4.0×` zoom** + clamped **1-finger pan** + floating `100% • Reset` pill.
+  - **`--input-fast-seek`** + throttled **`130–140 ms` live video seek** + synced `SeekBar`/`pCurTv` during horizontal swipe & scrubber drag!
+  - Auto-reapplies saved **`Audio EQ` preset** on every video + **`Subtitle Color` (`White / Yellow / Cyan`)** option.
+- **Root-Cause Fix & Pro Features (`v3.2 PRO`):**
+  - **Fixed `"Can't create VLCObject instance"` (`openVideo()`):** Caused by raw fullwidth Unicode chars (`｜` U+FF5C) in YouTube titles passed to `Media(vlc, rawPath)`! Replaced with a **3-tier safe `Media` loader** (`Uri.fromFile()` for non-ASCII paths → `ParcelFileDescriptor` → `v.uri`) + `libVlc.isReleased` auto re-init + `sanitizeFileName()` on all future downloads.
+  - **Confirmed Codec:** Verified downloaded 504 MB video is **`vp09` (VP9)** — natively hardware-accelerated on Xiaomi Pad 6 (`OMX.qcom.video.decoder.vp9` Level 6.1)!
+  - **Added MX Pro Power Features:** **😴 Sleep Timer** (`15/30/45/60 min` auto-pause), **🔁 A–B Repeat Loop**, **💬 Subtitle Size** (`75% / 100% / 125% / 150%`), **🎚 Audio EQ Presets** (`Flat / Bass Boost / Vocal / Night / Cinema` via `VlcMediaPlayer.Equalizer`), and **🌐 Network / LAN Stream URL** (`HTTP/HTTPS/RTSP/SMB`). Updated `❓ Help & Features Guide`.
+- **Root-Cause Fixes (`v3.1 PRO`):**
+  - **Visible MX-Style Top-Left Back Arrow (`←`):** Replaced clipped Material `Button` (`minWidth=88dp`) inside `36dp` with a crisp `40×40dp` circular `TextView` + set `minimumWidth=0 / minWidth=0 / minimumHeight=0 / minHeight=0` on all player chips (`HW+`, `🎵`, `CC`, `⋮`, side pills).
+  - **Smart Hardware-Aware `yt-dlp` Downloader (`hasHardwareDecoder("video/av01")`):** `dumpsys media.player` proved **Xiaomi Pad 6 (Snapdragon 870) has NO hardware `AV1` decoder** (`c2.android.av1` is software-only!). Default YouTube 8K `AV1` downloads choked CPU; `v3.1` now checks real device hardware codecs and auto-prefers **`VP9 / H.264`** (`🎬 Best 4K HW-Smooth`, `🚀 Max 8K VP9 (No AV1)`, `1080p H.264`, `720p`, `480p`, `MP3`).
+- **All P0 + P1 Audit Fixes (`v3.0 PRO`):**
+  - **4K/8K Stability:** Removed `:mediacodec-tunneled-playback` (fixes Xiaomi/Snapdragon black screen, freeze, seek lag & A/V desync); kept smooth zero-copy `:mediacodec-dr`.
+  - **Anti-Freeze YouTube Ad-Shield (`400ms`):** Fixed manual-mute override using `__dbctMutedByAd`, single-skip lock (`readyState >= 2 && !seeking`), **`v.play()` auto-resume after ad clears** (zero post-skip freeze!), and CSS banner ad hiding.
+  - **YouTube True Fullscreen & Battery Save:** Added `WebChromeClient.onShowCustomView` / `onHideCustomView` (auto-landscape) + `ytWebView.onPause()` / `onResume()`.
+  - **`AudioFocus` + Active Download Protection:** Auto-pauses on calls/WhatsApp/Reels and resumes cleanly; `PlayerCleanupService` & `finishAndKillIfEnabled()` preserve active background `yt-dlp` downloads (`PlayerRuntime.activeDownloadCount`).
+  - **Custom Download Folder (`yt_download_tree`) Honored:** Uses SAF `DocumentsContract.createDocument()` with fallback to `Downloads/DBCT Player/`.
+  - **Per-Video Resume Map (50 Videos):** Remembers exact timestamps per video (`resume_map_json`) instead of 1 global slot!
+  - **Fixed `CROP`/`FILL` Swap**, **`2.0x` + swipe gesture conflict**, **`playGen` & `scanGen` race guards**, **`cacheDir` temp `.srt` cleanup**, and **`ytDlpUpdating = false` in `finally`**.
+- **Pro MX Features + Complete Settings + Built-In Help (`v3.0 PRO`):**
+  - **MX Edge Visual Bars:** Live Brightness & Volume bar meter (`gBarWrap`) + SeekBar drag timestamp HUD.
+  - **Audio & Subtitle Sync Delay (`±ms`)** dialog (`-200 / -50 / 0 / +50 / +200 ms`).
+  - **Lobby `⇅ Sort`** (`Newest`, `Name A-Z`, `Size`, `Duration`) + **Delete Video** confirmation.
+  - **Organized Pro Settings (`⚙`)** with Playback, Display, Folders, `yt-dlp`, and System toggles (`HW+`, `Auto-Landscape`, `Keep Awake`, `Resume 50 Videos`, `Auto-Update yt-dlp`, `Auto-Kill`).
+  - **Built-In `❓ Help & Features Guide`** (in Header `?`, Settings, and Player `⋮` Menu) explaining every button, gesture, decoder, audio/sub, YouTube, and privacy feature in simple Hinglish!
+- **4K/8K Smooth Hardware Engine (`v2.6`):** Replaced stutter-causing `--no-drop-late-frames` / `--no-skip-frames` with `--drop-late-frames`, `--skip-frames`, `--avcodec-hw=any`, `--avcodec-fast`, `--avcodec-skiploopfilter=1`, larger `--file-caching=1500` & `--network-caching=2000`, and forced `MediaCodec` zero-copy GPU decoding (`setHWDecoderEnabled(true, true)` + `:mediacodec-dr` + `:mediacodec-tunneled-playback`), with safe automatic `SW` fallback only on `EncounteredError`.
+- **Auto-Landscape & Keep Screen Awake (`v2.6`):** Automatically enters `SCREEN_ORIENTATION_SENSOR_LANDSCAPE` when any video starts (resets cleanly on exit); adds `FLAG_KEEP_SCREEN_ON` + `playerOverlay.keepScreenOn = true` while playing so Android never dims or turns off the screen mid-video (clears on pause/close).
+- **MX Player Pro HUD (`v2.6`):** Top gradient bar (`←`, title, `HW+/SW`, `🎵`, `CC`, `⋮` More Menu), floating left strip (`🔓 Lock`, `⟳ Rotate` with HUD toast), floating right strip (`🪟 PiP`, `Speed`, `Boost %`, `Enhance`), and clean 2-row bottom gradient transport (`SeekBar` + `ℹ ⏮ ↺10 ⏸ 10↻ ⏭ FIT`).
+- **Immersive Sticky Fullscreen (`v2.2`):** Uses `WindowCompat.setDecorFitsSystemWindows(window, false)`, `WindowInsetsControllerCompat` (`BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE` hiding both status & navigation bars — Back/Home/Recents), and `LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES` (edge-to-edge into notch/cutout), re-applied on `openVideo`, `onWindowFocusChanged`, `onConfigurationChanged`, `onPictureInPictureModeChanged`, `toggleLock`, and `setControlsVisible`, and restored cleanly on `closePlayer`.
+- **Real MX-Killer `libVLC` Engine (`org.videolan.android:libvlc-all:3.6.0`):**
+  - **Root-Cause Playback Fix (`v2.1`):** Prefers direct readable file path (`.mkv`/`.mp4`/`.avi`/`.ts` etc.) over `content://` FD so `libVLC` properly parses **4K IMAX**, **dual-audio tracks**, and **embedded subtitles**; keeps `activePfd` alive when using Scoped Storage fallback; removed brittle `:codec=` override.
+  - **Live `EventListener` + Auto `HW+` → `SW` Fallback:** Automatically tracks `ESAdded`/`Playing` to display live track count badges (`🎵2`, `CC3`) in the player top bar, and auto-retries in `SW` decoder at exact timestamp if `HW+` encounters an error.
+  - **28+ Audio-Only Formats Hidden:** Strictly skips `mp3/m4a/aac/wav/flac/ogg/opus/wma/ac3/dts/mka` etc. in both `MediaStore` and custom folder scans.
+  - **Always-Visible Hindi Auto-Translate (`CC`):** Shows **`🇮🇳 Auto-Translate Sub → Hindi (Always Available)`** inside the `CC` Menu (translates loaded sub immediately or opens `.srt/.vtt` picker, caches Hindi `.srt`, and attaches via `addSlave`).
+  - Live **`HW+` / `SW` Decoder Switcher** right in the Player Top Bar (`HW+` = GPU/MediaCodec video + FFmpeg audio/subs for smooth **4K IMAX**, `SW` = full CPU decode fallback) — switches seamlessly at exact timestamp.
+  - Plays **4K IMAX / HEVC / MKV / MP4 / AVI / TS** + **AC3 / EAC3 / DTS / TrueHD / AAC**.
+  - **Dual / Multi Audio Track Auto-Scan (`🎵`):** Queries `vlcPlayer.audioTracks` and switches live via `vlcPlayer.audioTrack = id`.
+  - **Embedded Subtitle Auto-Scan (`CC`):** Queries `vlcPlayer.spuTracks` (`SRT / ASS / SSA / VTT / PGS / VobSub`) + external `.srt/.vtt/.ass` via `addSlave(...)` + **Custom Subtitle Folder** + **`🇮🇳 Auto-Translate Loaded Sub → Hindi`** (lightweight background HTTP translate cached to temp `.srt` and attached via `addSlave(...)`).
+  - **Real `VLCVideoLayout` Aspect/Crop/Fit:** Native `videoScale` (`FIT`, `CROP`, `FILL`, `16:9`, `4:3`).
+  - **Real `200%` Software Volume Boost** (`vlcPlayer.volume = 100/150/200`), Speed (`0.5x – 2.0x`), Long-Press `2.0x`, Double-Tap `±10s` (auto-hide HUD), Brightness/Volume/Seek swipe gestures, Lock (`🔒`), Rotate (`⟳`), Floating **PiP (`🪟`)**, Prev/Next (`⏮`/`⏭`), and `ℹ Info`.
+- **Top DBCT Branding + Themes + Custom Color Picker (`🎨`):** Custom vector `DbctPlayerLogoView` + 5 matte-neon presets + **Custom Hue Slider (`0–360°`)**.
+- **Lobby Screen (`🎬 Lobby`):** Auto-detected device RAM/tier (`SMOOTH-HW+` / `PRO-HW+`), `Continue Watching` resume card, Search bar, Folder Filter Chips, async LRU-cached thumbnails, **`📁 Folder` Custom Folder Scanner**, and long-press menu (`Play`, `Media Info`, `Share Video`).
+- **Lazy YouTube Tab (`🌐 YouTube`) + Direct Built-In `yt-dlp` + `FFmpeg` Downloader with Auto-Update (`v2.5`):** Zero Chromium/Python RAM until opened! Bundled **`io.github.junkfood02.youtubedl-android:library:0.18.1` + `ffmpeg:0.18.1`** (`useLegacyPackaging = true` + `extractNativeLibs = true`). Built-in **`← | ↻ | 🏠 | ⬇ Download | 📁 Saved`** toolbar + **`Paste YouTube link here... | 📋 | ▶ Open | ⬇`** bar.
+  - **Auto-Update & Smart Outdated Detection (`v2.5`):** Automatically checks `YoutubeDL.getInstance().versionName(context)` age (`YYYY.MM.DD`) and compares against GitHub's latest `yt-dlp` release (`api.github.com/repos/yt-dlp/yt-dlp/releases/latest`) once every 24h (or immediately if ≥60 days old) when opening the YouTube tab.
+  - **Auto-Update Toggle + In-App Dialog:** Settings (`⚙`) includes **`Auto-Update yt-dlp Engine (Recommended)`** switch (ON by default — silently updates via `YoutubeDL.UpdateChannel.STABLE`) plus live version/age badge (`yt-dlp <ver> (<N>d old)`). When auto-update is off or user manually checks, shows an in-app **`🔄 yt-dlp Update Available`** dialog with **`Update Now (Stable)`**, **`Nightly Build`**, and **`Later`**.
+  - **Auto-Recovery on Download Errors (`v2.5`):** Detects YouTube/yt-dlp errors (`older than 90 days`, `outdated`, `signature`, `nsig`, `HTTP Error 403`, `Unable to extract`, `Requested format`) and prompts **`🔄 Update & Retry`** or **`⚡ Nightly & Retry`** to update in-app and immediately re-run the failed download!
+  - **`showYtDownloadSheet()`** shows live `yt-dlp` version status + **`🎬 Best Quality (1080p / 4K MP4)`**, **`📺 HD 720p (MP4)`**, **`📱 Fast 480p (MP4)`**, **`🎵 Audio Only (MP3)`**, **`🔄 Update yt-dlp Engine (Stable / Check)`**, and **`⚡ Force Nightly yt-dlp (Latest Fix)`**. Uses Android `MediaStore.Downloads` (Scoped Storage safe on Android 10–15) to save directly into **`Downloads/DBCT Player/`** and auto-refreshes the Lobby! Still uses Android `DownloadManager` for direct `.mp4/.mp3` URLs, `DBCT Ad-Shield`, and Settings (`⚙`).
+- **Top-Level Subtitles OFF Toggle (`v2.3`):** `CC` Menu now shows **`🚫 Turn Subtitles OFF`** / **`✓ 🚫 Subtitles OFF (Disabled)`** right at the top, clearing both embedded (`spuTrack = -1`) and external subtitles.
+- **Auto-Kill Task Guarantee (`PlayerCleanupService.kt`):** `android:stopWithTask="true"` + `PlayerRuntime.shutdownAll()` + `Process.killProcess(Process.myPid())` ensures **0 background RAM** when closed or swiped away.
+- **Files:**
+  - `android\app\src\main\java\com\dbct\player\MainActivity.kt`
+  - `android\app\src\main\java\com\dbct\player\PlayerCleanupService.kt`
+  - `android\app\src\main\AndroidManifest.xml` & `android\app\src\main\res\xml\file_paths.xml`
+  - `android\build_apk.bat` — One-click build (`OpenJDK 17` + `Android SDK 34` + `Gradle 8.5`)

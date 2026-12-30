@@ -98,7 +98,6 @@ FFMPEG_PATH = next(
     (p for p in (
         os.path.join(APP_DIR, "ffmpeg.exe"),
         os.path.join(BUNDLE_DIR, "ffmpeg.exe"),
-        r"D:\stream video clipper\ffmpeg.exe",
         shutil.which("ffmpeg") or "",
     ) if p and os.path.isfile(p)),
     "",
@@ -3019,8 +3018,24 @@ class DBCTPlayerWindow(QMainWindow):
 
 def main():
     app = QApplication(sys.argv)
+    ico = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dbct_player.ico")
     win = DBCTPlayerWindow()
-    win.show()
+    try:
+        from dbct_splash import DBCTSplash
+        sp = DBCTSplash(
+            brand_name="DBCT LIVE",
+            app_name="DBCT PLAYER PRO",
+            tagline="OFFICIAL APP BY DBCT LIVE",
+            logo_path=ico if os.path.exists(ico) else None,
+            min_duration=1.8,
+            max_duration=2.6,
+        )
+        sp.show()
+        sp.set_status("Initializing hardware video engine...", 0.35)
+        sp.finish("Ready — Enjoy 4K/8K Playback!")
+        sp.done.connect(lambda: (win.show(), win.raise_(), win.activateWindow()))
+    except Exception:
+        win.show()
     sys.exit(app.exec())
 
 
